@@ -13,11 +13,12 @@ trait AudienceZioJsonDecoder {
     JsonDecoder[String].map(Audience.apply)
 
   protected implicit val audienceNesDecoder: JsonDecoder[NonEmptySet[Audience]] =
-    audienceDecoder.map(NonEmptySet.one[Audience]) orElse
+    audienceDecoder.map(NonEmptySet.one[Audience]).orElse {
       JsonDecoder[Set[Audience]].mapOrFail { audienceSet =>
         NonEmptySet
           .fromSet(SortedSet.from(audienceSet)(using Audience.order.toOrdering))
           .toRight("aud cannot be empty")
       }
+    }
 
 }
