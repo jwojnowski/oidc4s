@@ -158,7 +158,8 @@ if needed.
 
 Thus, `oidc4s-core` module defines `Transport` and `JsonSupport` abstractions. Currently, `JsonSupport`
 is implemented with [Circe](https://github.com/circe/circe) and [zio-json](https://github.com/zio/zio-json), and `Transport`
-with [sttp](https://github.com/softwaremill/sttp), which can be heavily customised on its own.
+with [sttp](https://github.com/softwaremill/sttp), which can be heavily customised on its own, and with
+an [http4s](https://github.com/http4s/http4s) `Client`.
 
 Currently available modules:
 
@@ -168,6 +169,7 @@ Currently available modules:
 "me.wojnowski" %% "oidc4s-zio-json" % "x.y.z"
 "me.wojnowski" %% "oidc4s-sttp" % "x.y.z"  // sttp3
 "me.wojnowski" %% "oidc4s-sttp4" % "x.y.z" // sttp4
+"me.wojnowski" %% "oidc4s-http4s" % "x.y.z" // http4s client
 "me.wojnowski" %% "oidc4s-testkit" % "x.y.z"
 ```
 
@@ -178,6 +180,14 @@ There's also an aggregation layer exposing handy constructors:
 "me.wojnowski" %% "oidc4s-quick-sttp-zio-json" % "x.y.z" // sttp3 + zio-json
 "me.wojnowski" %% "oidc4s-quick-sttp4-circe" % "x.y.z"   // sttp4 + circe
 "me.wojnowski" %% "oidc4s-quick-sttp4-zio-json" % "x.y.z" // sttp4 + zio-json
+```
+
+With http4s, pass any `Client[F]` to the transport:
+
+```scala
+import me.wojnowski.oidc4s.transport.http4s.Http4sTransport
+
+val transport: Transport[IO] = Http4sTransport.instance(client)
 ```
 
 ## Testing
