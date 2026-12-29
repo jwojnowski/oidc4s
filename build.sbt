@@ -35,6 +35,8 @@ lazy val Versions = new {
   val sttp3 = "3.11.0"
   val sttp4 = "4.0.25"
 
+  val http4s = "0.23.38"
+
   val jwtScala = "9.4.4"
 
   val mUnit = "1.3.3"
@@ -103,6 +105,17 @@ lazy val sttp4 = (project in file("sttp4"))
   )
   .dependsOn(core % "compile->compile;test->test")
 
+lazy val http4s = (project in file("http4s"))
+  .settings(
+    commonSettings ++ Seq(
+      name := "oidc4s-http4s",
+      libraryDependencies += "org.http4s" %% "http4s-client" % Versions.http4s,
+      libraryDependencies += "org.typelevel" %% "munit-cats-effect" % Versions.mUnitCatsEffect % Test,
+      mimaPreviousArtifacts := Set()
+    )
+  )
+  .dependsOn(core % "compile->compile;test->test")
+
 lazy val testkit = (project in file("testkit"))
   .settings(
     commonSettings ++ Seq(
@@ -158,6 +171,7 @@ lazy val root =
       zioJson,
       sttp3,
       sttp4,
+      http4s,
       quickSttp3Circe,
       quickSttp3ZioJson,
       quickSttp4Circe,
